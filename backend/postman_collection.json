@@ -1,0 +1,144 @@
+{
+  "info": {
+    "_postman_id": "a1b2c3d4-5678-490a-bcde-112233445566",
+    "name": "Movie Watchlist & Review Management API",
+    "description": "Local REST API collection for the single-user Movie Watchlist & Review Management application.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:5000/api",
+      "type": "string"
+    },
+    {
+      "key": "movieId",
+      "value": "b7f1e1a2-9c44-4d3a-9e77-101000000001",
+      "type": "string"
+    }
+  ],
+  "item": [
+    {
+      "name": "Health Check",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/health",
+          "host": ["{{baseUrl}}"],
+          "path": ["health"]
+        }
+      }
+    },
+    {
+      "name": "List All Movies",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/movies",
+          "host": ["{{baseUrl}}"],
+          "path": ["movies"]
+        }
+      }
+    },
+    {
+      "name": "Filter Movies",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/movies?status=WATCHED&minRating=9&favorite=true",
+          "host": ["{{baseUrl}}"],
+          "path": ["movies"],
+          "query": [
+            { "key": "search", "value": "", "disabled": true },
+            { "key": "genre", "value": "", "disabled": true },
+            { "key": "year", "value": "", "disabled": true },
+            { "key": "status", "value": "WATCHED" },
+            { "key": "minRating", "value": "9" },
+            { "key": "favorite", "value": "true" }
+          ]
+        }
+      }
+    },
+    {
+      "name": "Get Movie By ID",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/movies/{{movieId}}",
+          "host": ["{{baseUrl}}"],
+          "path": ["movies", "{{movieId}}"]
+        }
+      }
+    },
+    {
+      "name": "Create Movie",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"title\": \"Interstellar\",\n  \"releaseYear\": 2014,\n  \"genre\": \"Sci-Fi, Adventure\",\n  \"duration\": 169,\n  \"director\": \"Christopher Nolan\",\n  \"posterUrl\": \"\",\n  \"description\": \"A team of explorers travel through a wormhole in space in an attempt to ensure humanity's survival.\",\n  \"status\": \"PLANNED\",\n  \"rating\": null,\n  \"review\": \"\",\n  \"isFavorite\": false\n}"
+        },
+        "url": {
+          "raw": "{{baseUrl}}/movies",
+          "host": ["{{baseUrl}}"],
+          "path": ["movies"]
+        }
+      }
+    },
+    {
+      "name": "Update Movie",
+      "request": {
+        "method": "PUT",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"status\": \"WATCHED\",\n  \"rating\": 10,\n  \"review\": \"Monumental sci-fi epic with an unforgettable score.\",\n  \"isFavorite\": true\n}"
+        },
+        "url": {
+          "raw": "{{baseUrl}}/movies/{{movieId}}",
+          "host": ["{{baseUrl}}"],
+          "path": ["movies", "{{movieId}}"]
+        }
+      }
+    },
+    {
+      "name": "Delete Movie",
+      "request": {
+        "method": "DELETE",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/movies/{{movieId}}",
+          "host": ["{{baseUrl}}"],
+          "path": ["movies", "{{movieId}}"]
+        }
+      }
+    },
+    {
+      "name": "Get Statistics",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/statistics",
+          "host": ["{{baseUrl}}"],
+          "path": ["statistics"]
+        }
+      }
+    }
+  ]
+}

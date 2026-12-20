@@ -243,3 +243,17 @@ curl -X DELETE http://localhost:5000/api/movies/<ID>
 | Statistics aggregation | `GET /api/statistics` | Accurate `totalMovies`, `watchedCount`, `watchlistCount`, `averageRating`, `totalWatchTimeMinutes`, `genreDistribution`, and `monthlyActivity` | Passed |
 | NextReel Concierge AI | `POST /api/agent/chat` (missing key `503`, greeting, multi-movie recommendation HITL check, live `addMovie`/`updateMovie` tool calls) | Graceful `503` without key; 3–5 picks with `updatedData: false` on recommendation prompts; atomic writes on explicit approval | Passed |
 | Production bundle | `npm run build` inside `frontend/` | Clean Vite build (`2392` modules transformed) with zero errors or warnings | Passed |
+
+---
+
+## Testing & Screenshot Evidence
+
+Full UI, API, responsiveness, and AI assistant verification screenshots are documented in [Dulaksha Nirwan-Screenshot Evidence-A2.pdf](./Dulaksha%20Nirwan-Screenshot%20Evidence-A2.pdf):
+
+1. **Dashboard**: Main NextReel dashboard showing summary KPI cards (`Total Movies`, `Watched`, `Watchlist`, `Average Rating`), Currently Watching, and Recently Added movie grids.
+2. **Add Movie & Local Poster Upload (`HTTP 201 Created`)**: Modal populated with movie metadata, optional external `movieUrl`, and a locally uploaded poster image.
+3. **Validation Error Handling (`HTTP 400 Bad Request`)**: Inline validation feedback preventing invalid or missing movie entries.
+4. **Search, Filter, Sort & Movie Grid**: All Movies view demonstrating real-time title search, multi-criteria filtering (`genre`, `releaseYear`, `rating`, `status`), and custom sorting (`SortDropdown`).
+5. **Statistics & Viewing Analytics**: Genre distribution donut chart, status breakdown, monthly viewing activity chart, and total watch time calculated from watched movies.
+6. **Mobile Responsive View (`375px`)**: Responsive single-column summary cards, collapsed hamburger menu, and two-column movie grid with zero horizontal overflow.
+7. **NextReel Concierge AI Assistant (Self-Study / Value-Added Feature)**: Gemini-powered chat drawer answering natural-language watchlist queries, giving multi-movie recommendations, and enforcing human-in-the-loop confirmation before adding or updating watchlist items.
